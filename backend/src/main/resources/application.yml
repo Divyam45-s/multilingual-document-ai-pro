@@ -1,0 +1,29 @@
+server:
+  port: 8080
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/document_ai}
+    username: ${SPRING_DATASOURCE_USERNAME:document_ai}
+    password: ${SPRING_DATASOURCE_PASSWORD:document_ai}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+app:
+  jwt:
+    secret: ${APP_JWT_SECRET:local-only-change-this-secret-to-at-least-32-characters}
+    expiration-ms: 86400000
+  cors:
+    origins: ${APP_CORS_ORIGINS:http://localhost:5173,http://localhost:8082}
+  upload-dir: ${APP_UPLOAD_DIR:/app/uploads}
+gemini:
+  api-key: ${GEMINI_API_KEY:}
+  model: ${GEMINI_MODEL:gemini-2.0-flash}
+
